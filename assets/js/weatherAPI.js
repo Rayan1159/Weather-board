@@ -3,19 +3,19 @@ $(document).ready(function () {
     country_list.selectize({});
 
     $(document).on('click', '#search', function () {
-        let city_name = $('#city');
-        let country = $('#country');
+        let city_name = $('#city').val();
+        let country = $('#country').val();
 
         if (city_name && country)
         {
-            let ajax = $.ajax('data/POST/weatherData.php', {
+            $.ajax('/data/POST/weatherData.php', {
                 method: "POST",
                 data: {
                     city_name: city_name,
                     country: country
                 },
-                success:function (getResponse) {
-                    console.log(JSON.parse(JSON.stringify(getResponse)));
+                success:function (response) {
+                    console.log(response);
                 }
             })
         } else {

@@ -48,7 +48,7 @@ Class weatherApi {
      * @param float|int $temperature
      * @return float|int
      */
-    public function convertFahrenheitToCelsius($temperature) {
+    private function convertFahrenheitToCelsius($temperature) {
         return ($temperature - 32) / 1.8;
     }
 
@@ -87,7 +87,6 @@ Class weatherApi {
     public function getMaxTemperature() {
         return $this->convertFahrenheitToCelsius($this->getResponseAsArray()->main->temp_max);
     }
-
 
     /**
      * Reads all data from JSON file and returns it as an array

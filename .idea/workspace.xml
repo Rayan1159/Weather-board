@@ -13,7 +13,11 @@
       <executable />
     </execution>
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/Weather-board" />
+  </component>
   <component name="ProjectId" id="1QQeuX3GOPRAz6ajpjJxnOxQl3v" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="settings.editor.selected.configurable" value="editor.preferences.fonts.default" />
@@ -43,11 +47,22 @@
       <workItem from="1567707479905" duration="1010000" />
       <workItem from="1567711729683" duration="1342000" />
       <workItem from="1568150295556" duration="648000" />
-      <workItem from="1568216958690" duration="1122000" />
+      <workItem from="1568216958690" duration="9052000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="1" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
