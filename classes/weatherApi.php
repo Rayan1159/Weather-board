@@ -33,7 +33,7 @@ Class weatherApi {
      *
      * @return array
      */
-    private function getResponseAsArray() {
+    public function getResponseAsArray() {
         if(! $this->response){
             $this->response = file_get_contents($this->url);
         }
@@ -88,11 +88,15 @@ Class weatherApi {
         return $this->convertFahrenheitToCelsius($this->getResponseAsArray()->main->temp_max);
     }
 
+    public function getResponseCode() {
+
+    }
+
     /**
      * Reads all data from JSON file and returns it as an array
      *
      * @param $file
-     * @return boolean|string|array
+     * @return array
      */
     public function readJSON($file) {
         $data = file_get_contents($file);
@@ -100,6 +104,10 @@ Class weatherApi {
             $this->json_data = json_decode($data);
         }
         return $this->json_data;
+    }
+
+    public function futureForcast() {
+
     }
 
 }

@@ -1,8 +1,49 @@
 body {
-    background: lightblue;
+    background: #004879;
+}
+
+.input-center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+input[type=text] {
+    width: 300px;
+    transition: width 1s ease-in-out;
+}
+input[type=text]:focus{
+    width:100%;
+}
+
+.text-zoom {
+    transition: transform .5s ease-in-out;
+}
+
+.text-zoom:hover {
+    transform: scale(1.3);
+    z-index: 1;
+    -webkit-border-radius: 100%;
+    -moz-border-radius: 100%;
+    border-radius: 100%;
+
 }
 
 .wrapper {
     margin-top: 12%;
 }
 
+.temperature-card {
+    margin-top: 13%;
+}
+
+.nav-item {
+    padding-left: 2px;
+}
+
+.card-body {
+    background: ghostwhite;
+}
+
+.card {
+    border:none;
+}

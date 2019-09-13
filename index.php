@@ -1,92 +1,30 @@
 <?php
-namespace weerapp;
-require_once($_SERVER['DOCUMENT_ROOT'] . '/' . 'classes/weatherApi.php');
 
-$api = new weatherApi('http://api.openweathermap.org/data/2.5/weather?q=Goes,NL&units=imperial&appid=a52b95441e4565719874e554b5f10bf8');
+use weerapp\weatherApi;
 
-$json_data = $api->readJSON(__DIR__ . "/data/countries.json");
-?>
+require('vendor/autoload.php');
+require($_SERVER['DOCUMENT_ROOT'] . '/' . 'classes/weatherApi.php');
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>weerapp</title>
-    <base href="/">
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/index.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.css" rel="stylesheet"
-          type="text/css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.default.min.css"
-          rel="stylesheet" type="text/css">
-</head>
-<body>
-<div class="row justify-content-center wrapper">
-    <div class="card text-center col-3" id="minimun_temperature">
-        <div class="card-header">
-            Min temperature
-        </div>
-        <div class="card-body">
-            <?php echo round($api->getMinTemperature(), 1); ?>°c
-        </div>
-        <div class="card-footer">
-            Weer icoon hier
-        </div>
-    </div>
-    <div class="card text-center col-3" id="current_temperature">
-        <div class="card-header">
-            Current temperature
-        </div>
-        <div class="card-body">
-            <?php echo round($api->getTemprature(), 1); ?>°c
-        </div>
-        <div class="card-footer">
-            Weer icoon hier
-        </div>
-    </div>
-    <div class="card text-center col-3">
-        <div class="card-header">
-            Max temperature
-        </div>
-        <div class="card-body" id="max_temperature">
-            <?php echo round($api->getMaxTemperature(), 1); ?>°c
-        </div>
-        <div class="card-footer">
-            Weer icoon hier
-        </div>
-    </div>
-</div>
+$loader = New Twig\Loader\FilesystemLoader('views');
+$twig = New Twig\Environment($loader);
+$api = New weatherApi('http://api.openweathermap.org/data/2.5/weather?q=Goes,NL&units=imperial&appid=a52b95441e4565719874e554b5f10bf8');
 
+$request = $_SERVER['REQUEST_URI'];
 
-<div class="row justify-content-center wrapper" style="margin-top: 4%">
-    <div class="card text-center col-9">
-        <div class="card-header">Kies een locatie</div>
-        <div class="card-body">
-            <div class="form-group">
-                <input type="text" placeholder="City" class="form-control" id="city">
-            </div>
-            <div class="form-group">
-                <select class="" id="country">
-                    <?php
-                         echo "<option selected=\"\">Selecteer een land</option>";
+if (!($request)) {
+    die('Something went wrong while retrieving request data from server');
+}
 
-                         foreach ($json_data as $key => $data) {
-                             echo "<option value=$data->code>$data->name</option>";
-                         }
-                    ?>
-                </select>
-            </div>
-            <div class="form-group">
-                <button class="btn btn-success col-12" id="search" type="submit">Submit</button>
-            </div>
-        </div>
-    </div>
-</div>
+if ($request === "/" && "/index.php") {
+    $min_temperature = $api->getMinTemperature();
+    $current_temperature = $api->getTemprature();
+    $max_temperature = $api->getMaxTemperature();
+    $json_data = $api->readJSON(__DIR__ . '/data/countries.json');
 
-
-</body>
-<script src="assets/js/jquery.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.js"
-        type="text/javascript"></script>
-<script src="assets/js/weatherAPI.js"></script>
-</html>
+    echo $twig->render('index.html', array(
+        'min_temperature' => round($min_temperature, 1),
+        'current_temperature' => round($current_temperature, 1),
+        'max_temperature' => round($max_temperature, 1),
+        'json' => $json_data
+    ));
+}

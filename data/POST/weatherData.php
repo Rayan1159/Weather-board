@@ -8,23 +8,34 @@
 require_once($_SERVER['DOCUMENT_ROOT'] . '/' . 'classes/weatherApi.php');
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    $api = new weatherApi("http://api.openweathemap.org/data/2.5/weather?q={$_POST['city_name']},{$_POST['country']}&units=imperial&appid=a52b95441e4565719874e554b5f10bf8");
+    $city_name = $_POST['city_name'];
+    $country = $_POST['country'];
 
+    if (!($city_name) && !($country)) {
+        die('Required POST data is missing.');
+    }
+
+    $api = new weatherApi("http://api.openweathermap.org/data/2.5/weather?q=$city_name,$country&units=imperial&appid=a52b95441e4565719874e554b5f10bf8");
 
     if ($api)
     {
         $temperature = $api->getTemprature();
-        $max_temperature = $api->getMaxTemperature();
         $min_temperature = $api->getMinTemperature();
+        $max_temperature = $api->getMaxTemperature();
 
         if ($temperature && $max_temperature && $min_temperature) {
-            die(array(
-                'temperature' => $temperature,
-                'max_temperature' => $max_temperature,
-                'min_temperature' => $min_temperature
-            ));
+            $array = array(
+                'temperature' => round($temperature, 1),
+                'max_temperature' => round($max_temperature, 1),
+                'min_temperature' => round($min_temperature, 1),
+                'log' => $api->getResponseAsArray(),
+                'response_code' =>
+            );
+            $json_encode = json_encode($array);
+
+            die($json_encode);
         } else {
-            die('important data is missing!');
+            die('Failed to instantiate API class');
         }
     }
 
