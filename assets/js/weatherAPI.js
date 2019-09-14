@@ -9,8 +9,6 @@ $(document).ready(function () {
         },
     });
 
-
-
     $(document).on('click', '#search', function () {
         let city_name = $('#city').val();
         let country = $('#country').val();
@@ -24,7 +22,9 @@ $(document).ready(function () {
                 },
                 success:function (response) {
                     let array = JSON.parse(response);
+                    console.log(response);
                     if (response && array) {
+
                         let temperature = array.temperature;
                         let max_temperature = array.max_temperature;
                         let min_temperature = array.min_temperature;

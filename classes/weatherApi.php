@@ -88,8 +88,32 @@ Class weatherApi {
         return $this->convertFahrenheitToCelsius($this->getResponseAsArray()->main->temp_max);
     }
 
-    public function getResponseCode() {
+    /**
+     * Returns the icon code from API response
+     *
+     * @return string
+     */
+    public function getIcon() {
+        return $this->getResponseAsArray()->weather[0]->icon;
+    }
 
+    //TODO:
+    //Add response code handling to improve debugging
+
+    /**
+     * Returns response code from API Response.
+     * Performs certain actions on certain codes
+     *
+     * 404 => Return invalid location (string) || exception (string)
+     *
+     * @return string
+     */
+    public function getResponseCode() {
+        $response_code = $this->getResponseAsArray()->cod;
+
+        if ( $response_code === 404 ) {
+            return 'invalid city or country';
+        }
     }
 
     /**
