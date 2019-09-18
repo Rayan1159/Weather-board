@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <base href="/">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/index.css" rel="stylesheet" type="text/css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.css" rel="stylesheet" type="text/css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.default.min.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/dataTables.bootstrap.css" rel="stylesheet" type="text/css">;
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+</head>
+<body>
+
+<div class="container">
+    <div class="row container-fluid">
+        <div class="nav navbar-dark bg-dark col-lg-12 col-sm-12 col-md-12 fixed-top">
+            <a class="navbar-brand" href="views/index.html"><h2 class="navigation-title">WeerAPP</h2></a>
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link btn btn-info btn-sm" href="/">Weer voor vandaag</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-info btn-sm" href="/maand">Weer voor de maand</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="card w-100 text-white text-center" style="margin-top: 15%;">
+            <div class="card-header bg-dark">
+                Vooruitzicht weer in {{ future_forecast[0].name }}
+            </div>
+            <div class="card-body">
+                <table class="table" id="datatable">
+                    <thead class="thead-light">
+                    <tr>
+                        <th>Land</th>
+                        <th>Stad</th>
+                        <th>Tempratuur</th>
+                        <th>Weer afbeelding</th>
+                        <th>Datum</th>
+                    </tr>
+                    </thead>
+                    <tbody class="bg-light">
+                    {% for data in future_forecast %}
+                        <tr>
+                            <th>{{data.name}}</th>
+                            {% if data.city %}
+                              <td>Mark</td>
+                            {% else %}
+                              <td>Geen data gevonden.</td>
+                            {% endif %}
+                            <td>{{ data.main.temp | round}}°c</td>
+                            <td><img src="http://openweathermap.org/img/wn/{{ data.weather[0].icon }}@2x.png" width="45" alt="geen afbeelding gevonden"></td>
+                            <td>{{ data.dt_txt }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer class="page-footer font-small bg-dark text-white fixed-bottom">
+    <div class="footer-copyright text-center py-3" style="margin-left: 25px;">© 2019 Copyright:
+        <a href="#">Bas Kruithof</a>
+    </div>
+</footer>
+
+</body>
+
+<script src="../assets/js/jquery.js"></script>
+<script src="../assets/js/datatables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.js" type="text/javascript"></script>
+<script src="../assets/js/weatherAPI.js"></script>
+</html>

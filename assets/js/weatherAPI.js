@@ -23,23 +23,28 @@ $(document).ready(function () {
                 success:function (response) {
                     let array = JSON.parse(response);
                     console.log(response);
-                    if (response && array) {
 
-                        let temperature = array.temperature;
-                        let max_temperature = array.max_temperature;
-                        let min_temperature = array.min_temperature;
+                    if (array.temperature === -17.8) {
+                        return false;
+                    } else {
 
-                        if (temperature && max_temperature && min_temperature)
-                        {
-                            let min = $('#minimum_temperature');
-                            let current = $('#current_temperature');
-                            let max = $('#max_temperature');
+                        if (response && array) {
 
-                            min.html(min_temperature+"°c");
-                            current.html(temperature+"°c");
-                            max.html(max_temperature+"°c");
+                            let temperature = array.temperature;
+                            let max_temperature = array.max_temperature;
+                            let min_temperature = array.min_temperature;
+
+                            if (temperature && max_temperature && min_temperature) {
+                                let min = $('#minimum_temperature');
+                                let current = $('#current_temperature');
+                                let max = $('#max_temperature');
+
+                                min.html(min_temperature + "°c");
+                                current.html(temperature + "°c");
+                                max.html(max_temperature + "°c");
+                            }
+                            console.log(temperature, max_temperature, min_temperature)
                         }
-                        console.log(temperature, max_temperature, min_temperature)
                     }
                 }
             })

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="b9dfb8d4-b26d-4b66-b35c-4885262939f4" name="Default Changelist" comment="" />
+    <list default="true" id="e914ef47-8d84-40fa-a19a-b51735923597" name="Default Changelist" comment="" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -9,7 +9,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="ComposerSettings" doNotAsk="true" synchronizationState="SYNCHRONIZE">
-    <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
+    <pharConfigPath>$PROJECT_DIR$/Weather-board/composer.json</pharConfigPath>
     <execution>
       <executable />
     </execution>
@@ -19,28 +19,17 @@
   </component>
   <component name="PhpWorkspaceProjectConfiguration">
     <include_path>
-      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-mbstring" />
-      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-ctype" />
-      <path value="$PROJECT_DIR$/vendor/twig/twig" />
-      <path value="$PROJECT_DIR$/vendor/composer" />
-      <path value="$PROJECT_DIR$/vendor/phroute/phroute" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/twig/twig" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/phroute/phroute" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/symfony/polyfill-ctype" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/composer" />
     </include_path>
   </component>
-  <component name="ProjectId" id="1QQeuX3GOPRAz6ajpjJxnOxQl3v" />
+  <component name="ProjectId" id="1QvYqEEqc3fzRVgNiiA2rZ9AfwI" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/views" />
-    <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="editor.preferences.fonts.default" />
-  </component>
-  <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\xampp\htdocs" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\xampp\htdocs\views" />
-    </key>
   </component>
   <component name="RunDashboard">
     <option name="ruleStates">
@@ -59,20 +48,13 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="b9dfb8d4-b26d-4b66-b35c-4885262939f4" name="Default Changelist" comment="" />
-      <created>1567707470589</created>
+      <changelist id="e914ef47-8d84-40fa-a19a-b51735923597" name="Default Changelist" comment="" />
+      <created>1568652732732</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1567707470589</updated>
-      <workItem from="1567707479905" duration="1010000" />
-      <workItem from="1567711729683" duration="1342000" />
-      <workItem from="1568150295556" duration="648000" />
-      <workItem from="1568216958690" duration="9052000" />
-      <workItem from="1568307844837" duration="1846000" />
-      <workItem from="1568362095705" duration="11496000" />
-      <workItem from="1568376827166" duration="6357000" />
-      <workItem from="1568384086460" duration="253000" />
-      <workItem from="1568398777471" duration="664000" />
+      <updated>1568652732732</updated>
+      <workItem from="1568652766041" duration="398000" />
+      <workItem from="1568827304320" duration="2193000" />
     </task>
     <servers />
   </component>

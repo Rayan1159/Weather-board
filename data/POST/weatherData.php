@@ -17,8 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
     $api = new weatherApi("http://api.openweathermap.org/data/2.5/weather?q={$city_name},{$country}&units=imperial&appid=a52b95441e4565719874e554b5f10bf8");
 
-    if ($api)
-    {
+    if ($api) {
         $temperature = $api->getTemprature();
         $min_temperature = $api->getMinTemperature();
         $max_temperature = $api->getMaxTemperature();
@@ -30,14 +29,15 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         } else {
             if ($temperature && $max_temperature && $min_temperature) {
                 $array = array(
+                    'min_temperature' => round($min_temperature, 1),
                     'temperature' => round($temperature, 1),
                     'max_temperature' => round($max_temperature, 1),
-                    'min_temperature' => round($min_temperature, 1),
                     'log' => $api->getResponseAsArray(),
-                    'icon_code' => $api->getIcon()
+                    'icon_code' => $api->getIcon(),
+                    'response_code' => $api->getResponseCode(),
+                    'future' => $api->futureForecast(),
                 );
                 $json_encode = json_encode($array);
-
                 die($json_encode);
             } else {
                 die('Failed to instantiate API class');

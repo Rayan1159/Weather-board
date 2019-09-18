@@ -2,11 +2,11 @@
 <project version="4">
   <component name="PhpIncludePathManager">
     <include_path>
-      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-mbstring" />
-      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-ctype" />
-      <path value="$PROJECT_DIR$/vendor/twig/twig" />
-      <path value="$PROJECT_DIR$/vendor/composer" />
-      <path value="$PROJECT_DIR$/vendor/phroute/phroute" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/twig/twig" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/phroute/phroute" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/symfony/polyfill-ctype" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/Weather-board/vendor/composer" />
     </include_path>
   </component>
 </project>

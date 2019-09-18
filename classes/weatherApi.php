@@ -14,7 +14,7 @@ Class weatherApi {
     /**
      * @var string
      */
-    private $response;
+    private $response, $count;
     /**
      * @var array
      */
@@ -130,8 +130,35 @@ Class weatherApi {
         return $this->json_data;
     }
 
-    public function futureForcast() {
+//    public function graphData() {
+//        $array = array();
+//        foreach($this->getResponseAsArray()->list as $key => $data) {
+//            $array[$key] = $data;
+//        }
+//        return $array;
+//    }
 
+
+    /**
+     *
+     */
+    public function futureForecast() {
+        $future = new weatherApi('https://api.openweathermap.org/data/2.5/forecast?q=Holland&cnt=5&units=metric&appid=a52b95441e4565719874e554b5f10bf8');
+
+        $forecast_array = array();
+
+        foreach($future->getResponseAsArray()->list as $key => $data) {
+            $forecast_array[$key] = $data;
+        }
+        return $forecast_array;
     }
 
+    public function forecastGraph() {
+        $array = array();
+
+        foreach($this->futureForecast()->main[0]->temp as $key => $data) {
+            $array[$key] = $data;
+        }
+        return json_encode($array);
+    }
 }

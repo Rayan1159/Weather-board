@@ -8,6 +8,7 @@
     <link href="../assets/css/index.css" rel="stylesheet" type="text/css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.css" rel="stylesheet" type="text/css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.default.min.css" rel="stylesheet" type="text/css">
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
 </head>
 <body>
 
@@ -17,20 +18,14 @@
             <a class="navbar-brand" href="views/index.html"><h2 class="navigation-title">WeerAPP</h2></a>
             <ul class="nav nav-pills">
                 <li class="nav-item">
-                    <a class="nav-link btn btn-info btn-sm" href="views/index.html">Weer voor vandaag</a>
+                    <a class="nav-link btn btn-info btn-sm" href="/">Weer voor vandaag</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link btn btn-info btn-sm" href="views/index.html">Weer voor de maand</a>
+                    <a class="nav-link btn btn-info btn-sm" href="/maand">Weer voor de maand</a>
                 </li>
-
             </ul>
         </div>
-<!--        <div class="vertical-menu fixed-top">-->
-<!--            sad-->
-<!--        </div>-->
     </div>
-
-
 
     <div class="row">
         <div class="card text-center temperature-card w-25">
@@ -38,7 +33,7 @@
                 Min temperature
             </div>
             <div class="card-body text-zoom" id="minimum_temperature">
-                {{ min_temperature }} {{ dispatch }}
+                {{ min_temperature }}°c
             </div>
             <div class="card-footer bg-dark">
                 <img src="http://openweathermap.org/img/wn/{{ icon_code }}@2x.png" width="40">
@@ -49,7 +44,7 @@
                 Current temperature
             </div>
             <div class="card-body text-zoom" id="current_temperature">
-                {{ current_temperature }}
+                {{ current_temperature }}°c
             </div>
             <div class="card-footer bg-dark">
                 <img src="http://openweathermap.org/img/wn/{{ icon_code }}@2x.png" width="40">
@@ -60,7 +55,7 @@
                 Max temperature
             </div>
             <div class="card-body text-zoom" id="max_temperature">
-                {{ max_temperature }}
+                {{ max_temperature }}°c
             </div>
             <div class="card-footer bg-dark">
                 <img src="http://openweathermap.org/img/wn/{{ icon_code }}@2x.png" width="40">
@@ -79,7 +74,7 @@
                     <select class="" id="country">
                         <option value="">Selecteer een land</option>
                         {% for data in json %}
-                        <option value="{{data.code}}">{{data.name}}</option>
+                             <option value="{{data.code}}">{{data.name}}</option>
                         {% endfor %}
                     </select>
                 </div>
